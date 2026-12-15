@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>イベントの伝わり方</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.8; padding: 20px; }
+    .outer { padding: 24px; background: #e8f1f5; }
+    .inner { padding: 24px; background: #c8e0ea; }
+    button { font-size: 1rem; padding: 8px 16px; }
+    #log { background: #222; color: #eee; padding: 12px; min-height: 6em; white-space: pre-wrap; }
+    ul#list li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <h1>イベントの伝わり方</h1>
+
+  <h2>1. クリックは外側へ伝わっていく（バブリング）</h2>
+  <div class="outer" id="outer">
+    外側の div
+    <div class="inner" id="inner">
+      内側の div
+      <button type="button" id="button">ボタン</button>
+    </div>
+  </div>
+
+  <h2>2. まとめて1か所で受け取る（イベントの委任）</h2>
+  <p><button type="button" id="add">項目を追加</button></p>
+  <ul id="list">
+    <li>項目1 <button type="button" data-action="delete">削除</button></li>
+    <li>項目2 <button type="button" data-action="delete">削除</button></li>
+  </ul>
+
+  <h2>ログ</h2>
+  <div id="log"></div>
+
+  <script>
+    const log = document.querySelector("#log");
+    function write(message) {
+      log.textContent += message + "\n";
+    }
+
+    // 1. 3つの要素それぞれでクリックを待つ
+    document.querySelector("#button").addEventListener("click", () => write("ボタンが受け取った"));
+    document.querySelector("#inner").addEventListener("click", () => write("内側の div が受け取った"));
+    document.querySelector("#outer").addEventListener("click", () => write("外側の div が受け取った"));
+
+    // 2. ul で1回だけ待てば、あとから増えた li の削除ボタンも動く
+    const list = document.querySelector("#list");
+    let count = 2;
+
+    list.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-action='delete']");
+      if (button) {
+        button.closest("li").remove();
+        write("ul が受け取って、項目を削除した");
+      }
+    });
+
+    document.querySelector("#add").addEventListener("click", () => {
+      count = count + 1;
+      const li = document.createElement("li");
+      li.innerHTML = `項目${count} <button type="button" data-action="delete">削除</button>`;
+      list.append(li);
+      write(`項目${count} を追加した`);
+    });
+  </script>
+</body>
+</html>

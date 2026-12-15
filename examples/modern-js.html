@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>モダンなJavaScriptの書き方</title>
+</head>
+<body>
+  <h1>モダンなJavaScriptの書き方</h1>
+  <p>結果は開発者ツールの「Console」タブに表示されます。</p>
+
+  <script>
+    const book = { id: 1, title: "銀河鉄道の夜", author: "宮沢賢治", rating: 5 };
+    const books = [
+      book,
+      { id: 2, title: "走れメロス", author: "太宰治", rating: 0 },
+      { id: 3, title: "羅生門", author: "芥川龍之介", rating: 3 },
+    ];
+
+    // 1. アロー関数
+    function double1(n) {
+      return n * 2;
+    }
+    const double2 = (n) => {
+      return n * 2;
+    };
+    const double3 = (n) => n * 2; // 1行なら { } と return を省ける
+    console.log(double1(2), double2(2), double3(2));
+
+    // 2. テンプレートリテラル（` ` で囲むと ${ } で値を埋め込める）
+    console.log(`『${book.title}』は${book.author}の作品です`);
+
+    // 3. 分割代入（オブジェクトや配列から、まとめて取り出す）
+    const { title, author } = book;
+    console.log(title, author);
+    const [first, second] = books;
+    console.log(first.title, second.title);
+
+    // 関数の引数でも使える（React のコンポーネントでよく見る形）
+    function BookLabel({ title, rating }) {
+      return `${title}（${rating}）`;
+    }
+    console.log(BookLabel(book));
+
+    // 4. スプレッド構文（... で中身を広げる）
+    const copiedBook = { ...book, rating: 4 }; // 一部だけ変えたコピー
+    console.log(book.rating, copiedBook.rating); // 元は変わらない
+    const moreBooks = [...books, { id: 4, title: "坊っちゃん", author: "夏目漱石", rating: 0 }];
+    console.log(books.length, moreBooks.length);
+
+    // 5. 配列のメソッド
+    console.log(books.map((b) => b.title)); // 変換する
+    console.log(books.filter((b) => b.rating >= 3)); // 条件に合うものだけ残す
+    console.log(books.find((b) => b.id === 2)); // 最初に見つかった1つ
+    console.log(books.some((b) => b.rating === 5)); // 1つでもあるか
+    console.log(books.reduce((sum, b) => sum + b.rating, 0)); // まとめて1つの値にする
+
+    // 6. 三項演算子・&&・??（短く書く条件）
+    const label = book.rating >= 4 ? "おすすめ" : "ふつう";
+    console.log(label);
+    console.log(book.rating >= 4 && "★おすすめ★"); // 左が true なら右の値
+    const memo = undefined;
+    console.log(memo ?? "メモなし"); // 左が null / undefined なら右の値
+
+    // 7. オプショナルチェーン（?. で「なければ undefined」にする）
+    const nobody = books.find((b) => b.id === 99);
+    console.log(nobody?.title); // エラーにならず undefined
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "frontend-basics",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "教材サーバー",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postAttachCommand": "npm start",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "editor.fontSize": 15,
+        "editor.wordWrap": "on",
+        "files.autoSave": "afterDelay"
+      }
+    }
+  }
+}

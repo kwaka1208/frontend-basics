@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScriptの基本</title>
+</head>
+<body>
+  <h1>JavaScriptの基本</h1>
+  <p>このページのプログラムは、結果を「コンソール」に表示します。</p>
+  <p>F12 キー（Mac は Option + Command + I）で開発者ツールを開き、「Console」タブを見てください。</p>
+
+  <script>
+    // 1. 値を表示する
+    console.log("こんにちは");
+    console.log(1 + 2);
+
+    // 2. 変数：値に名前をつけて覚えておく
+    const title = "吾輩は猫である"; // const：あとから変えない
+    let pages = 100; // let：あとから変えられる
+    pages = pages + 20;
+    console.log(title, pages);
+
+    // 3. いろいろな種類の値
+    console.log(typeof "文字", typeof 3, typeof true, typeof undefined, typeof null);
+    console.log("1" + 2); // 文字と数を + すると、文字としてつながる → "12"
+    console.log(Number("1") + 2); // 数に変えてから足す → 3
+
+    // 4. 条件で分ける
+    const rating = 4;
+    if (rating >= 4) {
+      console.log("おすすめ！");
+    } else {
+      console.log("ふつう");
+    }
+
+    // 5. 配列：値を順番に並べたもの
+    const authors = ["夏目漱石", "宮沢賢治", "太宰治"];
+    console.log(authors[0], authors.length);
+    authors.push("芥川龍之介");
+    for (const name of authors) {
+      console.log("著者：", name);
+    }
+
+    // 6. オブジェクト：名前つきの値をまとめたもの
+    const book = { title: "銀河鉄道の夜", author: "宮沢賢治", rating: 5 };
+    console.log(book.title, book["author"]);
+    book.rating = 4;
+    console.log(book);
+
+    // 7. 関数：処理に名前をつけて、何度でも使えるようにする
+    function stars(count) {
+      return "★".repeat(count) + "☆".repeat(5 - count);
+    }
+    console.log(stars(3));
+    console.log(stars(book.rating));
+
+    // 8. 比べるときは === を使う
+    console.log(1 == "1"); // true（型がちがっても、ゆるく同じとみなす）
+    console.log(1 === "1"); // false（型もふくめて同じかどうか）
+  </script>
+</body>
+</html>

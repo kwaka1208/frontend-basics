@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>外部のAPIからデータを取る</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.8; padding: 20px; }
+    input, button { font-size: 1rem; padding: 6px 10px; }
+    .error { color: #d1495b; }
+  </style>
+</head>
+<body>
+  <h1>外部のAPIからデータを取る</h1>
+  <p>郵便番号を入れると、住所を調べて表示します。</p>
+  <p>使っている API：zipcloud（株式会社アイビス）の郵便番号検索API</p>
+
+  <form id="zip-form">
+    <input id="zipcode" inputmode="numeric" pattern="\d{7}" placeholder="例：1000001" required>
+    <button type="submit">調べる</button>
+  </form>
+  <p id="result" aria-live="polite"></p>
+
+  <script>
+    const form = document.querySelector("#zip-form");
+    const result = document.querySelector("#result");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const zipcode = document.querySelector("#zipcode").value;
+
+      result.className = "";
+      result.textContent = "調べています…";
+
+      try {
+        // 1. インターネットの向こうのサーバーに、データをお願いする
+        const response = await fetch(`https://zipcloud.ibsnet.co.jp/api/search?zipcode=${zipcode}`);
+        // 2. 届いた文字を JSON として読み、オブジェクトにする
+        const data = await response.json();
+
+        // 3. 中身を確かめてから画面に出す
+        if (data.results === null) {
+          result.textContent = "その郵便番号は見つかりませんでした。";
+          return;
+        }
+        const place = data.results[0];
+        result.textContent = place.address1 + place.address2 + place.address3;
+      } catch (error) {
+        // ネットにつながっていないときなどは、ここに来る
+        result.className = "error";
+        result.textContent = "通信に失敗しました：" + error.message;
+      }
+    });
+  </script>
+</body>
+</html>

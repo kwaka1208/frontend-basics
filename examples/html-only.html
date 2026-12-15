@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTMLだけでできること</title>
+</head>
+<body>
+  <h1 id="top-of-page">HTMLだけでできること</h1>
+  <p>このページには CSS も JavaScript も入っていません。それでも、次のことができます。</p>
+
+  <h2>1. 開け閉めする（details / summary）</h2>
+  <details>
+    <summary>答えを見る</summary>
+    <p>HTML だけで開け閉めできます。</p>
+  </details>
+
+  <h2>2. 小窓を出す（popover）</h2>
+  <button type="button" popovertarget="tip">ヒント</button>
+  <div id="tip" popover>
+    <p>popover 属性をつけた要素は、ボタンで出したり消したりできます。</p>
+  </div>
+
+  <h2>3. いろいろな入力欄（input の type）</h2>
+  <form>
+    <p><label>メール <input type="email" name="email" required></label></p>
+    <p><label>色 <input type="color" name="color" value="#2f6f8f"></label></p>
+    <p><label>音量 <input type="range" name="volume" min="0" max="10"></label></p>
+    <p><label>日付 <input type="date" name="date"></label></p>
+    <p><label>数（1〜10） <input type="number" name="number" min="1" max="10"></label></p>
+    <p><label>郵便番号（123-4567 の形） <input type="text" name="zip" pattern="\d{3}-\d{4}"></label></p>
+    <p><button type="submit">送信してみる</button></p>
+  </form>
+  <p>「送信してみる」を押すと、入力のまちがいをブラウザが教えてくれます。正しく入れて送ると、アドレス欄の「?」のあとに入力内容がつきます。</p>
+
+  <h2>4. 進み具合を見せる（progress / meter）</h2>
+  <p>読書の進み具合：<progress value="70" max="100">70%</progress></p>
+  <p>本棚の空き：<meter value="0.8" min="0" max="1" low="0.3" high="0.7">80%</meter></p>
+
+  <h2>5. ページ内を移動する（id とリンク）</h2>
+  <p><a href="#top-of-page">ページの一番上へ</a>（id がついた場所へ飛びます）</p>
+
+  <h2>6. 動画・音声を再生する（video / audio）</h2>
+  <p>
+    <code>&lt;video src="movie.mp4" controls&gt;&lt;/video&gt;</code> と書くだけで、
+    再生ボタンや音量つまみのついたプレイヤーが表示されます（このページには動画ファイルは入っていません）。
+  </p>
+
+  <h2>HTMLだけではできないこと</h2>
+  <ul>
+    <li>入力された内容を、ページの中に表示する</li>
+    <li>ボタンを押したら、項目を増やしたり消したりする</li>
+    <li>データを保存しておき、次に開いたときに表示する</li>
+  </ul>
+  <p>これらには JavaScript が必要です。</p>
+</body>
+</html>

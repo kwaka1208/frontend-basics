@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ほんだな - わたしの読書記録</title>
+</head>
+<body>
+  <header>
+    <h1>ほんだな</h1>
+    <p>読みたい本と読んだ本を記録する、わたしだけの本棚です。</p>
+    <nav>
+      <ul>
+        <li><a href="#list">本の一覧</a></li>
+        <li><a href="#add">本を追加</a></li>
+        <li><a href="#stats">記録</a></li>
+        <li><a href="#about">このページについて</a></li>
+      </ul>
+    </nav>
+    <button type="button" popovertarget="help">使い方</button>
+    <div id="help" popover>
+      <h2>使い方</h2>
+      <p>読みたい本や読んだ本を「本を追加」から登録します。</p>
+      <p>外側をクリックするか Esc キーで閉じます。</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="list">
+      <h2>本の一覧</h2>
+
+      <article>
+        <img src="images/book-open.svg" alt="" width="40" height="40">
+        <h3>吾輩は猫である</h3>
+        <p>夏目漱石</p>
+        <p>読んだ ★★★★☆</p>
+        <details>
+          <summary>メモを見る</summary>
+          <p>猫の目から見た人間たちが、まじめなのにどこかおかしい。</p>
+        </details>
+      </article>
+
+      <article>
+        <img src="images/book-open.svg" alt="" width="40" height="40">
+        <h3>銀河鉄道の夜</h3>
+        <p>宮沢賢治</p>
+        <p>読んだ ★★★★★</p>
+        <details>
+          <summary>メモを見る</summary>
+          <p>夜空を走る列車の場面が、とにかくきれい。</p>
+        </details>
+      </article>
+
+      <article>
+        <img src="images/book-closed.svg" alt="" width="40" height="40">
+        <h3>走れメロス</h3>
+        <p>太宰治</p>
+        <p>読みたい</p>
+      </article>
+    </section>
+
+    <section id="add">
+      <h2>本を追加</h2>
+      <form action="#add">
+        <p>
+          <label for="title">タイトル（必須）</label><br>
+          <input id="title" name="title" type="text" required maxlength="50" placeholder="例：坊っちゃん">
+        </p>
+        <p>
+          <label for="author">著者</label><br>
+          <input id="author" name="author" type="text" list="author-list" placeholder="例：夏目漱石">
+          <datalist id="author-list">
+            <option value="夏目漱石"></option>
+            <option value="宮沢賢治"></option>
+            <option value="太宰治"></option>
+            <option value="芥川龍之介"></option>
+          </datalist>
+        </p>
+        <fieldset>
+          <legend>状態</legend>
+          <label><input type="radio" name="status" value="want" checked> 読みたい</label>
+          <label><input type="radio" name="status" value="done"> 読んだ</label>
+        </fieldset>
+        <p>
+          <label for="rating">評価（1〜5）</label><br>
+          <input id="rating" name="rating" type="number" min="1" max="5" value="3">
+        </p>
+        <p>
+          <label for="finished">読み終えた日</label><br>
+          <input id="finished" name="finished" type="date">
+        </p>
+        <p>
+          <label for="memo">メモ</label><br>
+          <textarea id="memo" name="memo" rows="3" maxlength="200"></textarea>
+        </p>
+        <p>
+          <button type="submit">追加する</button>
+          <button type="reset">入力を消す</button>
+        </p>
+      </form>
+    </section>
+
+    <section id="stats">
+      <h2>記録</h2>
+      <table>
+        <caption>今年読んだ本の数</caption>
+        <thead>
+          <tr><th scope="col">月</th><th scope="col">冊数</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1月</th><td>2</td></tr>
+          <tr><th scope="row">2月</th><td>1</td></tr>
+          <tr><th scope="row">3月</th><td>3</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="about">
+      <h2>このページについて</h2>
+      <p>
+        このページは、本
+        「<a href="https://zenn.dev/kwaka1208/books/frontend-basics">作ってわかる HTML/CSS/JavaScript</a>」
+        の教材です。
+      </p>
+      <p>本のデータは、著作権の切れた<strong>青空文庫</strong>の作品を例に使っています。</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><small>&copy; ほんだな</small></p>
+  </footer>
+</body>
+</html>

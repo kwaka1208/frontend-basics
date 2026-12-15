@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>命令的なUIと宣言的なUI</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.8; padding: 20px; }
+    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .panel { border: 1px solid #ccc; border-radius: 8px; padding: 16px; }
+    .warning { color: #d1495b; font-weight: bold; }
+    button { font-size: 1rem; padding: 6px 14px; }
+    @media (max-width: 640px) { .columns { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>命令的なUIと宣言的なUI</h1>
+  <p>同じ「カウンター」を2つの書き方で作りました。数が5以上になると注意の文字が出て、10で「+1」が押せなくなります。</p>
+
+  <div class="columns">
+    <section class="panel">
+      <h2>命令的（どう変えるかを書く）</h2>
+      <p>数：<span id="a-count">0</span></p>
+      <p id="a-warning" class="warning" hidden>5を超えました</p>
+      <p>
+        <button type="button" id="a-plus">+1</button>
+        <button type="button" id="a-reset">リセット</button>
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>宣言的（どう見えるべきかを書く）</h2>
+      <div id="b-root"></div>
+    </section>
+  </div>
+
+  <script>
+    // ------- 命令的：変わる場所を1つずつ、手で書き換える -------
+    let aCount = 0;
+    const aCountEl = document.querySelector("#a-count");
+    const aWarning = document.querySelector("#a-warning");
+    const aPlus = document.querySelector("#a-plus");
+
+    aPlus.addEventListener("click", () => {
+      aCount = aCount + 1;
+      aCountEl.textContent = aCount; // 数を書き換え
+      if (aCount >= 5) aWarning.hidden = false; // 注意を出す
+      if (aCount >= 10) aPlus.disabled = true; // ボタンを止める
+    });
+
+    document.querySelector("#a-reset").addEventListener("click", () => {
+      aCount = 0;
+      aCountEl.textContent = aCount;
+      aWarning.hidden = true; // ← これを忘れると、注意が出たままになる
+      aPlus.disabled = false; // ← これを忘れると、ボタンが押せないままになる
+    });
+
+    // ------- 宣言的：state から画面全体を作る関数を1つ書くだけ -------
+    let state = { count: 0 };
+    const bRoot = document.querySelector("#b-root");
+
+    function setState(changes) {
+      state = { ...state, ...changes };
+      render();
+    }
+
+    function View({ count }) {
+      return `
+        <p>数：<span>${count}</span></p>
+        ${count >= 5 ? '<p class="warning">5を超えました</p>' : ""}
+        <p>
+          <button type="button" data-action="plus" ${count >= 10 ? "disabled" : ""}>+1</button>
+          <button type="button" data-action="reset">リセット</button>
+        </p>
+      `;
+    }
+
+    function render() {
+      bRoot.innerHTML = View(state);
+    }
+
+    bRoot.addEventListener("click", (event) => {
+      const action = event.target.dataset.action;
+      if (action === "plus") setState({ count: state.count + 1 });
+      if (action === "reset") setState({ count: 0 }); // 注意やボタンのことは考えなくていい
+    });
+
+    render();
+  </script>
+</body>
+</html>

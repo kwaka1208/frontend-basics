@@ -1,0 +1,9 @@
+{
+  "name": "frontend-basics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HTML/CSS/JavaScript でフロントエンドの基本を学ぶ教材",
+  "scripts": {
+    "start": "node tools/server.js"
+  }
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ほんだな（Vue版）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>ほんだな（Vue版）</h1>
+  <p>21章で作った仕組みを、Vue で書いた例です。インターネットから Vue を読み込んで動かしています。</p>
+
+  <!-- Vue では、HTML に近い「テンプレート」に、データとのつながりを書きこむ -->
+  <div id="app">
+    <form @submit.prevent="add">
+      <input v-model="title" placeholder="タイトルを入れて追加">
+      <button type="submit">追加</button>
+    </form>
+    <div class="tabs">
+      <button v-for="tab in tabs" :key="tab.value" :aria-pressed="filter === tab.value" @click="filter = tab.value">
+        {{ tab.label }}
+      </button>
+    </div>
+    <p v-if="visibleBooks.length === 0" class="message">条件に合う本がありません。</p>
+    <article v-for="book in visibleBooks" :key="book.id" class="book" :class="{ 'is-done': book.status === 'done' }">
+      <div>
+        <h3>{{ book.title }}</h3>
+        <p>{{ book.author }}</p>
+      </div>
+      <button :aria-pressed="book.status === 'done'" @click="toggle(book)">
+        {{ book.status === "done" ? "読んだ" : "読みたい" }}
+      </button>
+    </article>
+  </div>
+
+  <script type="module">
+    import { createApp, ref, computed } from "https://unpkg.com/vue@3/dist/vue.esm-browser.prod.js";
+
+    createApp({
+      setup() {
+        // ref で作ったデータを書き換えると、Vue が画面を自動で直す
+        const books = ref([
+          { id: 1, title: "吾輩は猫である", author: "夏目漱石", status: "done" },
+          { id: 2, title: "銀河鉄道の夜", author: "宮沢賢治", status: "done" },
+          { id: 3, title: "走れメロス", author: "太宰治", status: "want" },
+        ]);
+        const filter = ref("all");
+        const title = ref("");
+        const tabs = [
+          { value: "all", label: "すべて" },
+          { value: "want", label: "読みたい" },
+          { value: "done", label: "読んだ" },
+        ];
+
+        // computed：state から計算で求める値
+        const visibleBooks = computed(() =>
+          books.value.filter((book) => filter.value === "all" || book.status === filter.value)
+        );
+
+        function toggle(book) {
+          book.status = book.status === "done" ? "want" : "done"; // 直接書き換えてよい
+        }
+
+        function add() {
+          if (title.value.trim() === "") return;
+          books.value.push({ id: Date.now(), title: title.value.trim(), author: "著者不明", status: "want" });
+          title.value = "";
+        }
+
+        return { books, filter, title, tabs, visibleBooks, toggle, add };
+      },
+    }).mount("#app");
+  </script>
+</body>
+</html>

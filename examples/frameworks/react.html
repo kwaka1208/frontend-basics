@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ほんだな（React版）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>ほんだな（React版）</h1>
+  <p>21章で作った仕組みを、React で書いた例です。インターネットから React を読み込んで動かしています。</p>
+  <div id="root"></div>
+
+  <script type="module">
+    // React 本体と、JSX の代わりに使う htm を読み込む
+    // （ふつうは Vite などの道具を使い、JSX という書き方で書きます）
+    import React, { useState } from "https://esm.sh/react@19";
+    import { createRoot } from "https://esm.sh/react-dom@19/client";
+    import htm from "https://esm.sh/htm@3";
+
+    const html = htm.bind(React.createElement);
+
+    const initialBooks = [
+      { id: 1, title: "吾輩は猫である", author: "夏目漱石", status: "done" },
+      { id: 2, title: "銀河鉄道の夜", author: "宮沢賢治", status: "done" },
+      { id: 3, title: "走れメロス", author: "太宰治", status: "want" },
+    ];
+
+    // 部品：データ（props）を受け取って、見た目を返す関数
+    function BookCard({ book, onToggle }) {
+      const isDone = book.status === "done";
+      return html`
+        <article className=${"book " + (isDone ? "is-done" : "")}>
+          <div>
+            <h3>${book.title}</h3>
+            <p>${book.author}</p>
+          </div>
+          <button aria-pressed=${isDone} onClick=${() => onToggle(book.id)}>
+            ${isDone ? "読んだ" : "読みたい"}
+          </button>
+        </article>
+      `;
+    }
+
+    function App() {
+      // state：useState が「今の値」と「値を変える関数（setState）」をくれる
+      const [books, setBooks] = useState(initialBooks);
+      const [filter, setFilter] = useState("all");
+      const [title, setTitle] = useState("");
+
+      // state から計算で求める
+      const visibleBooks = books.filter((book) => filter === "all" || book.status === filter);
+
+      function toggle(id) {
+        setBooks(books.map((book) =>
+          book.id === id ? { ...book, status: book.status === "done" ? "want" : "done" } : book
+        ));
+      }
+
+      function add(event) {
+        event.preventDefault();
+        if (title.trim() === "") return;
+        setBooks([...books, { id: Date.now(), title: title.trim(), author: "著者不明", status: "want" }]);
+        setTitle("");
+      }
+
+      // render() を自分で呼ぶ必要はない。state が変わると React が描き直す
+      return html`
+        <form onSubmit=${add}>
+          <input value=${title} onInput=${(e) => setTitle(e.target.value)} placeholder="タイトルを入れて追加" />
+          <button type="submit">追加</button>
+        </form>
+        <div className="tabs">
+          ${["all", "want", "done"].map((value) => html`
+            <button key=${value} aria-pressed=${filter === value} onClick=${() => setFilter(value)}>
+              ${{ all: "すべて", want: "読みたい", done: "読んだ" }[value]}
+            </button>
+          `)}
+        </div>
+        ${visibleBooks.length === 0
+          ? html`<p className="message">条件に合う本がありません。</p>`
+          : visibleBooks.map((book) => html`<${BookCard} key=${book.id} book=${book} onToggle=${toggle} />`)}
+      `;
+    }
+
+    createRoot(document.querySelector("#root")).render(html`<${App} />`);
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全部描き直す方式の弱点</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.8; padding: 20px; }
+    input { font-size: 1rem; padding: 4px 8px; }
+    li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <h1>全部描き直す方式の弱点</h1>
+  <p>各行の入力欄に、何か文字を打ってみてください。1文字打つたびに state が変わり、リスト全体が描き直されます。</p>
+  <ul id="root"></ul>
+
+  <script>
+    let state = {
+      items: [
+        { id: 1, name: "吾輩は猫である", note: "" },
+        { id: 2, name: "銀河鉄道の夜", note: "" },
+      ],
+    };
+    const root = document.querySelector("#root");
+
+    function setState(changes) {
+      state = { ...state, ...changes };
+      render();
+    }
+
+    function render() {
+      root.innerHTML = state.items
+        .map(
+          (item) => `
+            <li>
+              ${item.name}：
+              <input data-id="${item.id}" value="${item.note}" placeholder="ひとこと">
+              （${item.note.length}文字）
+            </li>`
+        )
+        .join("");
+    }
+
+    root.addEventListener("input", (event) => {
+      const id = Number(event.target.dataset.id);
+      setState({
+        items: state.items.map((item) =>
+          item.id === id ? { ...item, note: event.target.value } : item
+        ),
+      });
+      // 描き直すと入力欄が新しく作り直されるので、カーソルが消えてしまう
+    });
+
+    render();
+  </script>
+</body>
+</html>

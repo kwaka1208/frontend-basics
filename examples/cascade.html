@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSSの「どれが勝つか」</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.8; padding: 20px; }
+    .demo { border: 1px solid #ccc; padding: 12px; margin-bottom: 24px; }
+    code { background: #f2f2f2; padding: 2px 4px; }
+
+    /* 1. あとに書いたほうが勝つ */
+    .order { color: blue; }
+    .order { color: red; }
+
+    /* 2. くわしく指定したほうが勝つ（詳細度） */
+    #special { color: green; }     /* id：強い */
+    .strong.text { color: orange; } /* クラス2つ：ふつう */
+    p { color: gray; }             /* タグ名：弱い */
+
+    /* 3. 親から受け継ぐ（継承） */
+    .parent { color: purple; font-size: 1.2rem; border: 2px dashed purple; }
+
+    /* 4. ボックスモデル */
+    .box {
+      width: 200px;
+      padding: 20px;
+      border: 10px solid #2f6f8f;
+      margin: 20px 0;
+      background: #e8f1f5;
+    }
+    .content-box { box-sizing: content-box; }
+    .border-box { box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h1>CSSの「どれが勝つか」</h1>
+
+  <div class="demo">
+    <h2>1. あとに書いたほうが勝つ</h2>
+    <p class="order">この文字は何色？（blue と red が同じ強さでぶつかっている）</p>
+  </div>
+
+  <div class="demo">
+    <h2>2. くわしく指定したほうが勝つ</h2>
+    <p id="special" class="strong text">この文字は何色？（id・クラス2つ・タグ名の3つがぶつかっている）</p>
+    <p class="strong text">この文字は何色？（クラス2つ・タグ名がぶつかっている）</p>
+  </div>
+
+  <div class="demo">
+    <h2>3. 親から受け継ぐ</h2>
+    <div class="parent">
+      親の文字
+      <p style="color: inherit">子の文字（色と大きさは受け継ぐが、枠線は受け継がない）</p>
+    </div>
+  </div>
+
+  <div class="demo">
+    <h2>4. ボックスモデル（同じ width: 200px でも大きさがちがう）</h2>
+    <div class="box content-box">content-box：幅は 200 + 20×2 + 10×2 = 260px</div>
+    <div class="box border-box">border-box：幅は枠線までふくめて 200px</div>
+  </div>
+
+  <p>ブラウザの開発者ツール（F12）で要素を選ぶと、どのルールが勝ち、どれが負けて線で消されているかを確かめられます。</p>
+</body>
+</html>

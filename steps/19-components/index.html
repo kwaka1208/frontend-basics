@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ほんだな - わたしの読書記録</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1 class="logo">ほんだな</h1>
+        <p class="tagline">読みたい本と読んだ本を記録する、わたしだけの本棚です。</p>
+      </div>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="#list">本の一覧</a></li>
+          <li><a href="#add">本を追加</a></li>
+          <li><a href="#timer">タイマー</a></li>
+          <li><a href="#stats">記録</a></li>
+          <li><a href="#about">このページについて</a></li>
+        </ul>
+      </nav>
+      <div class="header-buttons">
+        <button type="button" class="button button-ghost" popovertarget="help">使い方</button>
+        <button type="button" class="button button-ghost" id="theme-toggle">ダークモード</button>
+      </div>
+    </div>
+    <div id="help" class="help" popover>
+      <h2>使い方</h2>
+      <p>読みたい本や読んだ本を「本を追加」から登録します。</p>
+      <p>外側をクリックするか Esc キーで閉じます。</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="list" class="section">
+      <h2 class="section-title">本の一覧</h2>
+      <div class="list-controls">
+        <label><input type="checkbox" id="only-want"> 読みたい本だけ表示する</label>
+        <label>
+          並び順
+          <select id="sort">
+            <option value="new">追加した順</option>
+            <option value="title">タイトル順</option>
+            <option value="rating">評価の高い順</option>
+          </select>
+        </label>
+      </div>
+      <div class="book-list" id="book-list">
+        <!-- ここに JavaScript で本のカードを並べる -->
+      </div>
+    </section>
+
+    <section id="add" class="section">
+      <h2 class="section-title">本を追加</h2>
+      <form class="book-form" id="book-form" action="#add">
+        <p class="field">
+          <label for="title">タイトル（必須）</label>
+          <input id="title" name="title" type="text" required maxlength="50" placeholder="例：坊っちゃん">
+        </p>
+        <p class="field">
+          <label for="author">著者</label>
+          <input id="author" name="author" type="text" list="author-list" placeholder="例：夏目漱石">
+          <datalist id="author-list">
+            <option value="夏目漱石"></option>
+            <option value="宮沢賢治"></option>
+            <option value="太宰治"></option>
+            <option value="芥川龍之介"></option>
+          </datalist>
+        </p>
+        <fieldset class="field">
+          <legend>状態</legend>
+          <label><input type="radio" name="status" value="want" checked> 読みたい</label>
+          <label><input type="radio" name="status" value="done"> 読んだ</label>
+        </fieldset>
+        <p class="field">
+          <label for="rating">評価（1〜5）</label>
+          <input id="rating" name="rating" type="number" min="1" max="5" value="3">
+        </p>
+        <p class="field">
+          <label for="finished">読み終えた日</label>
+          <input id="finished" name="finished" type="date">
+        </p>
+        <p class="field field-wide">
+          <label for="memo">メモ</label>
+          <textarea id="memo" name="memo" rows="3" maxlength="200"></textarea>
+          <span class="memo-count" id="memo-count">0 / 200</span>
+        </p>
+        <p class="form-actions">
+          <button type="submit" class="button" id="submit-button" disabled>追加する</button>
+          <button type="reset" class="button button-ghost">入力を消す</button>
+        </p>
+        <p class="form-message" id="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="timer" class="section">
+      <h2 class="section-title">読書タイマー</h2>
+      <div class="timer">
+        <p class="timer-display" id="timer-display">00:00</p>
+        <p class="timer-buttons">
+          <button type="button" class="button" id="timer-start">スタート</button>
+          <button type="button" class="button button-ghost" id="timer-stop" disabled>ストップ</button>
+          <button type="button" class="button button-ghost" id="timer-reset" disabled>リセット</button>
+        </p>
+      </div>
+    </section>
+
+    <section id="stats" class="section">
+      <h2 class="section-title">記録</h2>
+      <table class="stats-table">
+        <caption>今年読んだ本の数</caption>
+        <thead>
+          <tr><th scope="col">月</th><th scope="col">冊数</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1月</th><td>2</td></tr>
+          <tr><th scope="row">2月</th><td>1</td></tr>
+          <tr><th scope="row">3月</th><td>3</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="about" class="section">
+      <h2 class="section-title">このページについて</h2>
+      <p>
+        このページは、本
+        「<a href="https://zenn.dev/kwaka1208/books/frontend-basics">作ってわかる HTML/CSS/JavaScript</a>」
+        の教材です。
+      </p>
+      <p>本のデータは、著作権の切れた<strong>青空文庫</strong>の作品を例に使っています。</p>
+      <p>追加した本は、このブラウザの中に保存されます。</p>
+      <p><button type="button" class="button-small" id="reset-data">最初のデータに戻す</button></p>
+    </section>
+  </main>
+
+  <div class="toast-area" id="toast-area" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <p class="container"><small>&copy; ほんだな</small></p>
+  </footer>
+</body>
+</html>

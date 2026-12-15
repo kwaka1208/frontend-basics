@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>あとから動く処理の順番</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.8; padding: 20px; }
+    #log { background: #222; color: #eee; padding: 12px; white-space: pre-wrap; }
+    button { font-size: 1rem; padding: 8px 16px; }
+  </style>
+</head>
+<body>
+  <h1>あとから動く処理の順番</h1>
+  <p>ボタンを押す前に、どの順番で表示されるか予想してみてください。</p>
+  <p><button type="button" id="run">実行する</button> <button type="button" id="block">3秒かかる処理を実行する</button></p>
+  <div id="log"></div>
+
+  <script>
+    const log = document.querySelector("#log");
+    function write(message) {
+      log.textContent += message + "\n";
+    }
+
+    document.querySelector("#run").addEventListener("click", () => {
+      log.textContent = "";
+      write("1. はじめ");
+      setTimeout(() => {
+        write("2. setTimeout（0ミリ秒後）");
+      }, 0);
+      fetch(location.href).then(() => {
+        write("3. fetch の結果が届いた");
+      });
+      write("4. おわり");
+    });
+
+    // 重い処理をすると、その間は画面がかたまる
+    document.querySelector("#block").addEventListener("click", () => {
+      log.textContent = "計算中…（この文字は表示されないかもしれません）";
+      const end = Date.now() + 3000;
+      while (Date.now() < end) {
+        // 3秒間、何もせずに回り続ける
+      }
+      log.textContent = "終わりました。計算中は、ほかのボタンも反応しなかったはずです。";
+    });
+  </script>
+</body>
+</html>
