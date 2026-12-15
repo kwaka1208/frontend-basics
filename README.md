@@ -4,7 +4,7 @@
 
 読書記録アプリ「ほんだな」を作りながら、HTML だけでできること、CSS でできること、JavaScript でできることを順番に学びます。最後はフレームワークを使わずに、データの変化に合わせて画面が変わる Web アプリを完成させ、React や Vue などのフレームワークが何を助けてくれるのかを理解するところまで進みます。
 
-本はこちら：https://zenn.dev/kwaka1208/books/frontend-basics
+本はこちら：https://books.crssrds.jp/frontend-basics/
 
 ## 使い方
 
